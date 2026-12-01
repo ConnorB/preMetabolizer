@@ -30,6 +30,11 @@ dissolved oxygen, dissolved oxygen saturation, water depth, water
 temperature, and photosynthetically active radiation. The input must use the
 column names returned by common streamMetabolizer workflows.
 }
+\details{
+Lines break at missing values and where consecutive timestamps are more
+than 1.5 times the most common sampling interval apart.
+Isolated observations appear as points.
+}
 \examples{
 hours <- 0:47
 data <- tibble::tibble(

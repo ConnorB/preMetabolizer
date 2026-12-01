@@ -5,6 +5,10 @@
 #' temperature, and photosynthetically active radiation. The input must use the
 #' column names returned by common streamMetabolizer workflows.
 #'
+#' Lines break at missing values and where consecutive timestamps are more
+#' than 1.5 times the most common sampling interval apart.
+#' Isolated observations appear as points.
+#'
 #' @param data A data frame or tibble with a `solar.time` column and the
 #'   measurement columns named in `cols`. The measurement columns must be
 #'   numeric.
@@ -91,8 +95,19 @@ plot_metab_data <- function(
     dplyr::select("variable", "color") |>
     tibble::deframe()
   legend_breaks <- intersect(c("DO.obs", "DO.sat"), plot_vars$variable)
+  gap_limit <- 1.5 * infer_interval_seconds(data$solar.time)
   data |>
+    dplyr::ungroup() |>
+    dplyr::arrange(.data$solar.time) |>
     dplyr::mutate(
+      line_segment = cumsum(dplyr::coalesce(
+        as.numeric(
+          .data$solar.time - dplyr::lag(.data$solar.time),
+          units = "secs"
+        ) >
+          !!gap_limit,
+        FALSE
+      )),
       DO.pctsat = if (show_pctsat) {
         dplyr::if_else(
           .data$DO.sat == 0,
@@ -116,12 +131,36 @@ plot_metab_data <- function(
       panel = factor(.data$panel, levels = unique(plot_vars$panel)),
       variable = factor(.data$variable, levels = plot_vars$variable)
     ) |>
+    dplyr::group_by(.data$variable, .data$line_segment) |>
+    dplyr::mutate(
+      has_observation = !is.na(.data$solar.time) & !is.na(.data$value),
+      missing_run = cumsum(!.data$has_observation)
+    ) |>
+    dplyr::group_by(.data$missing_run, .add = TRUE) |>
+    dplyr::mutate(
+      line_group = dplyr::cur_group_id(),
+      segment_size = sum(.data$has_observation)
+    ) |>
+    dplyr::ungroup() |>
     ggplot2::ggplot(ggplot2::aes(
       .data$solar.time,
       .data$value,
-      color = .data$variable
+      color = .data$variable,
+      group = .data$line_group
     )) +
-    ggplot2::geom_line(linewidth = 0.3) +
+    ggplot2::geom_line(
+      data = \(x) {
+        dplyr::filter(x, .data$has_observation, .data$segment_size > 1)
+      },
+      linewidth = 0.3
+    ) +
+    ggplot2::geom_point(
+      data = \(x) {
+        dplyr::filter(x, .data$has_observation, .data$segment_size == 1)
+      },
+      size = 1,
+      show.legend = FALSE
+    ) +
     ggplot2::facet_grid(
       rows = ggplot2::vars(.data$panel),
       scales = "free_y",

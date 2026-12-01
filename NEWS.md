@@ -22,7 +22,7 @@
 * `ncei_data()` can retrieve data from any NCEI dataset (e.g., `"daily-summaries"`, `"global-hourly"`) via the NCEI Access Data Service API (no issue).
 * `ncei_datasets()` retrieves metadata about an NCEI dataset from the Support Service API (no issue).
 * `ncei_stations()` searches for stations across any NCEI dataset via the NCEI Search Service API, with optional bounding box, date range, and data type filters (no issue).
-* `plot_metab_data()` creates a five-panel time-series plot of dissolved oxygen, saturation, depth, water temperature, and light from stream metabolism input data (no issue).
+* `plot_metab_data()` creates a five-panel time-series plot of dissolved oxygen, saturation, depth, water temperature, and light from stream metabolism input data. Lines break at data gaps, and isolated observations appear as points (no issue).
 
 * Added `french_creek` dataset: 5-minute dissolved oxygen and water temperature records from French Creek, Laramie, WY (Aug--Sep 2012), courtesy of Bob Hall. Source: Hall et al. (2016), \doi{10.1890/14-0631.1}.
 * Added "Preparing French Creek Data for Stream Metabolism Modeling" vignette demonstrating a complete preMetabolizer workflow: solar time conversion, modeled PAR, elevation-corrected barometric pressure, O2 saturation, and streamMetabolizer input assembly.
