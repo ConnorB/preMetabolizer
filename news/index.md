@@ -157,7 +157,8 @@
 
 - [`plot_metab_data()`](https://connorb.github.io/preMetabolizer/reference/plot_metab_data.md)
   creates a five-panel time-series plot of dissolved oxygen, saturation,
-  depth, water temperature, and light from stream metabolism input data
+  depth, water temperature, and light from stream metabolism input data.
+  Lines break at data gaps, and isolated observations appear as points
   (no issue).
 
 - Added `french_creek` dataset: 5-minute dissolved oxygen and water

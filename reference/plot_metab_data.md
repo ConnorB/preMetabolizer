@@ -34,6 +34,12 @@ A ggplot object. The dissolved oxygen saturation percentage is
 calculated as `100 * DO.obs / DO.sat`; values where `DO.sat` is zero are
 shown as missing.
 
+## Details
+
+Lines break at missing values and where consecutive timestamps are more
+than 1.5 times the most common sampling interval apart. Isolated
+observations appear as points.
+
 ## Examples
 
 ``` r
