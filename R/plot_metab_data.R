@@ -172,7 +172,7 @@ plot_metab_data <- function(
       labels = \(x) parse(text = variable_labels[x])
     ) +
     ggplot2::labs(
-      x = "Solar time",
+      x = "Solar Time",
       y = NULL,
       color = NULL
     ) +

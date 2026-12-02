@@ -24,3 +24,4 @@
 ^skills-lock\.json$
 # Ignore pre-commit config
 .pre-commit-config.yaml
+^\.rumdl_cache$
